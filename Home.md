@@ -21,3 +21,4 @@ https://gorails.com/deploy/ubuntu/14.04
     CREATE USER user_name WITH PASSWORD 'password';
     GRANT ALL PRIVILEGES ON DATABASE "db_name" to user_name;
     exit
+### 
