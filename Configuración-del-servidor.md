@@ -6,21 +6,25 @@
 
 ### Autenticación
 Por cuestiones de seguridad debemos de crear un usuario que no tenga permisos de administrador.
+
     root@remote $ adduser username
     root@remote $ passwd -l username
 
 La primera línea crea a un usuario estándar, mientras que la segunda crea una contraseña que no es posible escribir para que no se pueda entrar a través de este método. **Queremos poder conectarnos con llaves de ssh al usuario desde nuestros dispositivos al servidor**.
 
 La llave la puedes crear de la siguiente forma:
+
     me@localhost $ ssh-keygen -t rsa -C 'usuario@correo_electrónico.com'
 
 Nos va a pedir que escribamos una contraseña (passphrase). Es una medida de seguridad en caso de que nuestro dispositivo sea robado, no puedan utilizar las llaves. **No la olvides.**
 
 Ahora necesitamos copiar nuestra llave en el servidor el siguiente comando es un ejemplo de como obtener nuestra llave:
+
     me@localhost $ ssh-add -L
     ssh-rsa jccXJ/JRfGxnkh/8iL........dbfCH/9cDiKa0Dw8XGAo01mU/w== /Users/me/.ssh/id_rsa
 
-Y en el servidor haremos lo siguiente
+Y en el servidor haremos lo siguiente:
+
     me@localhost $ ssh root@remote
     root@remote $ su - username
     username@remote $ cd ~
@@ -30,6 +34,7 @@ Y en el servidor haremos lo siguiente
     username@remote $ chmod 600 .ssh/authorized_keys
 
 Si hicimos las cosas correctamente podemos hacer algo como se muestra a continuación sin necesidad de que el servidor nos solicite una contraseña:
+
     me@localhost $ ssh username@one-of-my-servers.com 'hostname; uptime'
     one-of-my-servers.com
     19:23:32 up 62 days, 44 min, 1 user, load average: 0.00, 0.01, 0.05
