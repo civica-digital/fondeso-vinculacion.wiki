@@ -110,6 +110,11 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/.env y añadimos 
     SMTP_CONFIG_PASSWORD:       replace_for_a_password
     SMTP_CONFIG_USERNAME:       username@site.com
 
+### Nginx
+    sudo rm /etc/nginx/sites-enabled/default
+    sudo ln -nfs /home/username/public_html/emprendecdmx_webapp/current/config/nginx.conf /etc/nginx/sites-enabled/appname
+    sudo service nginx start
+
 ### Deploy
 
     bundle exec cap production deploy
