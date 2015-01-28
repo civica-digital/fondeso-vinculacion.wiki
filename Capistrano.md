@@ -62,6 +62,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/config/secrets.ym
 ### nginx.conf
 
 Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/config/nginx.conf y añadimos el siguiente contenido:
+
     upstream puma {
       server unix:///home/username/public_html/emprendecdmx_webapp/shared/tmp/sockets/emprendecdmx_webapp-puma.sock;
     }
@@ -97,6 +98,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/config/nginx.conf
 ### .env
 
 Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/.env y añadimos y reemplazamos el siguiente contenido por el nuestro:
+
     EMPRENDECDMX_WEBAPP_PRODUCTION_SECRET_KEY_BASE: 18624e60895a84b3eaa2654af4c65ded0d8fe2d1752ad1363baf58b9e84a7222a480541dfc53db77c86aa02d4a2dadb87ae0bba9f806b48db6397f99cb8d9331
     ACTION_MAILER_HOST:         dominio.sitio.com
     APP_NAME:                   Emprende CDMX
@@ -107,3 +109,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/.env y añadimos 
     SMTP_CONFIG_DOMAIN:         config_domain.com
     SMTP_CONFIG_PASSWORD:       replace_for_a_password
     SMTP_CONFIG_USERNAME:       username@site.com
+
+### Deploy
+
+    bundle exec cap production deploy
