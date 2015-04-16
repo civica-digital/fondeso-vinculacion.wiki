@@ -2,6 +2,7 @@
     root@remote $ sudo apt-get update
     root@remote $ sudo apt-get upgrade
     root@remote $ gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
+    root@remote $ sudo apt-get update
     root@remote $ sudo apt-get install curl git-core nginx -y
 
 ### Autenticación
