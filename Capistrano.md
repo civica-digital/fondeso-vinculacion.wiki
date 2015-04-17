@@ -34,7 +34,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/config/database.y
     pool: 5
     timeout: 5000
     host: localhost
-    username: db_name
+    username: db_username
     password: password
 
     development:
@@ -47,7 +47,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/config/database.y
 
     production:
       <<: *default
-      database: emprende_cdmx_db
+      database: db_name
 
     cucumber:
       <<: *test
@@ -112,7 +112,7 @@ Creamos el archivo en ~/public_html/emprendecdmx_webapp/shared/.env y añadimos 
 
 ### Nginx
     sudo rm /etc/nginx/sites-enabled/default
-    sudo ln -nfs /home/username/public_html/emprendecdmx_webapp/current/config/nginx.conf /etc/nginx/sites-enabled/appname
+    sudo ln -nfs /home/username/public_html/emprendecdmx_webapp/shared/config/nginx.conf /etc/nginx/sites-enabled/appname
     sudo service nginx start
 
 ### Deploy
