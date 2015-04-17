@@ -11,5 +11,6 @@ Para configurar este servicio y que se inicie automáticamente en el servidor. D
     .
     .
     .
-    cd /home/emprende_webapp/public_html/emprendecdmx_webapp/current && ( RACK_ENV=production /usr/local/rvm/bin/rvm 2.1.3 do bundle exec puma -C /home/emprende_webapp/public_html/emprendecdmx_webapp/shared/puma.rb --daemon )
+    cd /home/username/public_html/emprendecdmx_webapp/current && ( RACK_ENV=production /usr/local/rvm/bin/rvm 2.1.3 do bundle exec puma -C /home/username/public_html/emprendecdmx_webapp/shared/puma.rb --daemon )
+
     exit 0
